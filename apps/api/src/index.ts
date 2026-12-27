@@ -1,0 +1,233 @@
+
+import {
+  CloudflareProvider,
+  type AiBinding,
+} from "./providers/cloudflare";
+
+import {
+  runInference,
+  validateChatInput,
+} from "./services/inference";
+
+import { listModels } from "./models/registry";
+import { ApiError } from "./utils/errors";
+
+const VERSION = "0.2.0";
+const MAX_BODY_BYTES = 32768;
+
+interface RuntimeBindings {
+  AI: AiBinding;
+  API_SHARED_SECRET?: string;
+}
+
+function json(
+  data: unknown,
+  status = 200
+): Response {
+  return Response.json(data, {
+    status,
+    headers: {
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
+async function readJson(
+  request: Request
+): Promise<unknown> {
+  if (
+    !request.headers
+      .get("Content-Type")
+      ?.toLowerCase()
+      .includes("application/json")
+  ) {
+    throw new ApiError(
+      415,
+      "UNSUPPORTED_CONTENT_TYPE",
+      "Use application/json."
+    );
+  }
+
+  if (!request.body) {
+    throw new ApiError(
+      400,
+      "INVALID_JSON",
+      "A JSON request body is required."
+    );
+  }
+
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+
+  let total = 0;
+  let body = "";
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+
+      if (done) break;
+
+      total += value.byteLength;
+
+      if (total > MAX_BODY_BYTES) {
+        await reader.cancel();
+
+        throw new ApiError(
+          413,
+          "REQUEST_TOO_LARGE",
+          "Request body exceeds the allowed limit."
+        );
+      }
+
+      body += decoder.decode(value, {
+        stream: true,
+      });
+    }
+
+    body += decoder.decode();
+  } finally {
+    reader.releaseLock();
+  }
+
+  try {
+    return JSON.parse(body);
+  } catch {
+    throw new ApiError(
+      400,
+      "INVALID_JSON",
+      "The request contains invalid JSON."
+    );
+  }
+}
+
+export async function handleRequest(
+  request: Request,
+  env: RuntimeBindings
+): Promise<Response> {
+  const url = new URL(request.url);
+  const requestId = crypto.randomUUID();
+
+  try {
+    // Public health endpoint.
+    if (
+      request.method === "GET" &&
+      (
+        url.pathname === "/" ||
+        url.pathname === "/api/v1/health"
+      )
+    ) {
+      return json({
+        success: true,
+        application: "Arqivo AI",
+        service: "arqivo-ai-api",
+        version: VERSION,
+        status: "operational",
+        timestamp: new Date().toISOString(),
+      });
+    }
+
+    // Public model metadata. No inference is performed.
+    if (
+      request.method === "GET" &&
+      url.pathname === "/api/v1/models"
+    ) {
+      return json({
+        success: true,
+        models: listModels(),
+        count: listModels().length,
+      });
+    }
+
+    // Protected inference endpoint.
+    if (
+      request.method === "POST" &&
+      url.pathname === "/api/v1/chat"
+    ) {
+      const authorization =
+        request.headers.get("Authorization");
+
+      if (
+        !env.API_SHARED_SECRET ||
+        authorization !==
+          `Bearer ${env.API_SHARED_SECRET}`
+      ) {
+        throw new ApiError(
+          401,
+          "UNAUTHORIZED",
+          "Unauthorized"
+        );
+      }
+
+      const body = await readJson(request);
+      const input = validateChatInput(body);
+
+      const provider =
+        new CloudflareProvider(env.AI);
+
+      const result = await runInference(
+        input,
+        provider
+      );
+
+      console.log(JSON.stringify({
+        event: "inference_completed",
+        requestId,
+        model: result.modelKey,
+        provider: result.provider,
+        latencyMs: result.latencyMs,
+        usage: result.usage,
+      }));
+
+      return json({
+        ...result,
+        requestId,
+      });
+    }
+
+    throw new ApiError(
+      404,
+      "NOT_FOUND",
+      "Endpoint not found."
+    );
+
+  } catch (error) {
+    if (error instanceof ApiError) {
+      return json({
+        success: false,
+        error: error.message,
+        code: error.code,
+        requestId,
+      }, error.status);
+    }
+
+    console.error(JSON.stringify({
+      event: "request_failed",
+      requestId,
+      route: url.pathname,
+    }));
+
+    return json({
+      success: false,
+      error:
+        "AI inference is temporarily unavailable.",
+      code: "INFERENCE_UNAVAILABLE",
+      requestId,
+    }, 503);
+  }
+}
+
+export default {
+  async fetch(
+    request: Request,
+    env: Env & {
+      API_SHARED_SECRET?: string;
+    }
+  ): Promise<Response> {
+    return handleRequest(request, {
+      AI: env.AI as unknown as AiBinding,
+      API_SHARED_SECRET: env.API_SHARED_SECRET,
+    });
+  },
+};

@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 interface Model {
   key: string;
@@ -204,9 +205,18 @@ export default function Home() {
             </div>
           </div>
 
-          <span className="rounded-full border border-zinc-700 px-3 py-1 text-xs text-zinc-400">
-            v0.2.0
-          </span>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/advanced"
+              className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800"
+            >
+              Advanced AI
+            </Link>
+
+            <span className="rounded-full border border-zinc-700 px-3 py-1 text-xs text-zinc-400">
+              v0.3.0
+            </span>
+          </div>
         </div>
       </header>
 

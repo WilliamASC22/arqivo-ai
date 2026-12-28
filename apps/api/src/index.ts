@@ -1,3 +1,7 @@
+import {
+  runAdvancedInference,
+  validateAdvancedInput,
+} from "./services/advanced";
 
 import {
   CloudflareProvider,
@@ -12,8 +16,8 @@ import {
 import { listModels } from "./models/registry";
 import { ApiError } from "./utils/errors";
 
-const VERSION = "0.2.0";
-const MAX_BODY_BYTES = 32768;
+const VERSION = "0.3.0";
+const MAX_BODY_BYTES = 65536;
 
 interface RuntimeBindings {
   AI: AiBinding;
@@ -138,6 +142,37 @@ export async function handleRequest(
         models: listModels(),
         count: listModels().length,
       });
+    }
+
+
+    // Protected advanced inference endpoint.
+    if (
+      request.method === "POST" &&
+      url.pathname === "/api/v1/advanced"
+    ) {
+      const authorization =
+        request.headers.get("Authorization");
+
+      if (
+        !env.API_SHARED_SECRET ||
+        authorization !==
+          `Bearer ${env.API_SHARED_SECRET}`
+      ) {
+        throw new ApiError(
+          401,
+          "UNAUTHORIZED",
+          "Unauthorized"
+        );
+      }
+
+      const body = await readJson(request);
+      const input = validateAdvancedInput(body);
+
+      return await runAdvancedInference(
+        input,
+        env.AI,
+        requestId
+      );
     }
 
     // Protected inference endpoint.

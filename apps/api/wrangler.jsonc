@@ -1,13 +1,21 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "arqivo-ai-api",
-  "main": "src/index.ts",
-  "compatibility_date": "2026-12-26",
-  "workers_dev": true,
-  "ai": {
-    "binding": "AI"
-  },
-  "observability": {
-    "enabled": true
-  }
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "arqivo-ai-api",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-26",
+	"workers_dev": true,
+	"ai": {
+		"binding": "AI"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "arqivo-ai-db",
+			"database_id": "eb72ff49-8439-4000-b8ea-20ca1d73d51d",
+            "migrations_dir": "migrations"
+		}
+	]
 }

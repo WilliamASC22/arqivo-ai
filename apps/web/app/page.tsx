@@ -213,6 +213,13 @@ export default function Home() {
               Advanced AI
             </Link>
 
+            <Link
+              href="/verify"
+              className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800"
+            >
+              Visitor Access
+            </Link>
+
             <span className="rounded-full border border-zinc-700 px-3 py-1 text-xs text-zinc-400">
               v0.3.0
             </span>

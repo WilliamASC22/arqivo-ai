@@ -16,6 +16,11 @@ import {
   verifyTurnstile,
 } from "../../../lib/turnstile.server";
 
+import {
+  readLimitedJson,
+  RequestBodyError,
+} from "../../../lib/request-body.server";
+
 function json(
   data: unknown,
   status = 200
@@ -34,7 +39,8 @@ export async function GET(
 ) {
   // Public sessions remain disabled.
   if (
-    process.env.NODE_ENV !== "development"
+    process.env.NODE_ENV !== "development" &&
+    process.env.ARQIVO_PUBLIC_DEMO_ENABLED !== "true"
   ) {
     return json(
       {
@@ -76,7 +82,8 @@ export async function POST(
 ) {
   // Public sessions remain disabled.
   if (
-    process.env.NODE_ENV !== "development"
+    process.env.NODE_ENV !== "development" &&
+    process.env.ARQIVO_PUBLIC_DEMO_ENABLED !== "true"
   ) {
     return json(
       {
@@ -98,7 +105,11 @@ export async function POST(
   if (
     !isValidSessionSecret(signingSecret) ||
     !turnstileSecret ||
-    !origin
+    !origin ||
+    (
+        process.env.NODE_ENV === "production" &&
+        !origin.startsWith("https://")
+    )
   ) {
     return json(
       {
@@ -148,22 +159,24 @@ export async function POST(
     );
   }
 
+  
   let body: unknown;
 
   try {
-    const text = await request.text();
+    body = await readLimitedJson(request);
 
-    if (text.length > 8192) {
+  } catch (error) {
+    if (
+      error instanceof RequestBodyError
+    ) {
       return json(
         {
-          error: "Request is too large.",
+          error: error.message,
         },
-        413
+        error.status
       );
     }
 
-    body = JSON.parse(text);
-  } catch {
     return json(
       {
         error: "Invalid JSON request.",

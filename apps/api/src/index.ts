@@ -13,14 +13,18 @@ import {
   validateChatInput,
 } from "./services/inference";
 
+import {
+  handlePublicInference,
+  type PublicBindings,
+} from "./security/public-inference";
+
 import { listModels } from "./models/registry";
 import { ApiError } from "./utils/errors";
 
-const VERSION = "0.3.0";
+const VERSION = "0.4.0";
 const MAX_BODY_BYTES = 65536;
 
-interface RuntimeBindings {
-  AI: AiBinding;
+interface RuntimeBindings extends PublicBindings {
   API_SHARED_SECRET?: string;
 }
 
@@ -144,6 +148,18 @@ export async function handleRequest(
       });
     }
 
+    // Quota-restricted public inference endpoint.
+    if (
+      request.method === "POST" &&
+      url.pathname === "/api/v1/public/chat"
+    ) {
+      return await handlePublicInference(
+        request,
+        env,
+        requestId,
+        readJson
+      );
+    }
 
     // Protected advanced inference endpoint.
     if (
@@ -258,11 +274,17 @@ export default {
     request: Request,
     env: Env & {
       API_SHARED_SECRET?: string;
+      PUBLIC_API_SECRET?: string;
     }
   ): Promise<Response> {
     return handleRequest(request, {
       AI: env.AI as unknown as AiBinding,
+      DB: env.DB,
       API_SHARED_SECRET: env.API_SHARED_SECRET,
+      PUBLIC_API_SECRET: env.PUBLIC_API_SECRET,
+      PUBLIC_INFERENCE_ENABLED:
+        env.PUBLIC_INFERENCE_ENABLED,
     });
   },
 };
+

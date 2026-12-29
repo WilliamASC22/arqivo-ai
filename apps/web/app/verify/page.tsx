@@ -34,7 +34,8 @@ declare global {
 }
 
 const LIVE_ENABLED =
-  process.env.NODE_ENV === "development";
+  process.env.NODE_ENV === "development" ||
+  process.env.NEXT_PUBLIC_ARQIVO_DEMO_ENABLED === "true";
 
 const SITE_KEY =
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -353,6 +354,13 @@ export default function VerifyPage() {
               </div>
 
               <Link
+                    href="/demo"
+                    className="block rounded-xl bg-white px-5 py-3 text-center text-sm font-medium text-black"
+                >
+                Launch Public AI Demo
+                </Link>
+
+              <Link
                 href="/"
                 className="block rounded-xl bg-white px-5 py-3 text-center text-sm font-medium text-black"
               >
@@ -436,8 +444,8 @@ export default function VerifyPage() {
             </p>
 
             <p>
-              Public inference quotas will be
-              enforced in a future release.
+              Public AI requests are subject to daily
+                usage limits and cooldown restrictions.
             </p>
 
           </div>

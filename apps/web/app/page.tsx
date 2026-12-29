@@ -214,6 +214,13 @@ export default function Home() {
             </Link>
 
             <Link
+              href="/demo"
+              className="rounded-lg bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-zinc-200"
+            >
+              Try Arqivo AI
+            </Link>
+
+            <Link
               href="/verify"
               className="rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800"
             >
@@ -221,7 +228,7 @@ export default function Home() {
             </Link>
 
             <span className="rounded-full border border-zinc-700 px-3 py-1 text-xs text-zinc-400">
-              v0.3.0
+              v0.4.0
             </span>
           </div>
         </div>

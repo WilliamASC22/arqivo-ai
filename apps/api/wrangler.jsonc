@@ -10,6 +10,9 @@
 	"observability": {
 		"enabled": true
 	},
+	"vars": {
+		"PUBLIC_INFERENCE_ENABLED": "true"
+	},
 	"d1_databases": [
 		{
 			"binding": "DB",

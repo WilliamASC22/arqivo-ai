@@ -354,17 +354,17 @@ export default function VerifyPage() {
               </div>
 
               <Link
-                    href="/demo"
+                    href="/#chat"
                     className="block rounded-xl bg-white px-5 py-3 text-center text-sm font-medium text-black"
                 >
-                Launch Public AI Demo
+                Open AI Chat
                 </Link>
 
               <Link
                 href="/"
                 className="block rounded-xl bg-white px-5 py-3 text-center text-sm font-medium text-black"
               >
-                Open AI Playground
+                Open Arqivo Workspace
               </Link>
 
               <Link

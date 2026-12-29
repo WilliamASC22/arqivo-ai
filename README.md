@@ -61,3 +61,50 @@ in the local development environment.
 
 Public inference remains disabled until
 persistent quota enforcement is integrated.
+
+### Public AI Infrastructure
+
+- Public AI demonstration workspace
+- Production Turnstile integration
+- Anonymous signed visitor sessions
+- Separate public and private API credentials
+- Atomic D1 quota enforcement
+- Global and per-visitor usage restrictions
+- Backend-controlled model parameters
+- Bounded JSON request handling
+- Emergency public inference shutdown
+- Automated security regression tests
+
+
+---
+
+## Unified AI Platform — v0.5.0
+
+Arqivo AI is a unified AI workspace built
+with Next.js, TypeScript, Cloudflare
+Workers AI, and Cloudflare D1.
+
+### Current Workspaces
+
+- Overview
+- AI Chat
+- Image Studio
+- AI Playground (development)
+- Model Catalog
+- LLMOps
+- Settings
+
+### Platform Capabilities
+
+- Multi-model inference
+- Automatic model routing
+- Conversational context
+- Streaming responses
+- Persistent local conversation history
+- Image generation
+- Persistent image gallery
+- Anonymous visitor verification
+- Atomic usage quotas
+- Inference monitoring
+- Responsive application interface
+- Dark and light themes

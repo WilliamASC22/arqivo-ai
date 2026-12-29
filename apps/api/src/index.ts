@@ -21,7 +21,13 @@ import {
 import { listModels } from "./models/registry";
 import { ApiError } from "./utils/errors";
 
-const VERSION = "0.4.0";
+import {
+  handleWorkspace,
+  workspaceMetrics,
+  IMAGE_MODELS,
+} from "./services/workspace";
+
+const VERSION = "0.5.0";
 const MAX_BODY_BYTES = 65536;
 
 interface RuntimeBindings extends PublicBindings {
@@ -146,6 +152,56 @@ export async function handleRequest(
         models: listModels(),
         count: listModels().length,
       });
+    }
+
+    // Image model catalog.
+    if (
+      request.method === "GET" &&
+      url.pathname === "/api/v1/image-models"
+    ) {
+      return json({
+        success: true,
+        models: IMAGE_MODELS,
+      });
+    }
+
+    // Workspace monitoring.
+    if (
+      request.method === "GET" &&
+      url.pathname === "/api/v1/workspace/metrics"
+    ) {
+      return await workspaceMetrics(
+        request,
+        env
+      );
+    }
+
+    // Public conversational AI.
+    if (
+      request.method === "POST" &&
+      url.pathname === "/api/v1/workspace/chat"
+    ) {
+      return await handleWorkspace(
+        request,
+        env,
+        requestId,
+        "chat",
+        readJson
+      );
+    }
+
+    // Public image generation.
+    if (
+      request.method === "POST" &&
+      url.pathname === "/api/v1/workspace/image"
+    ) {
+      return await handleWorkspace(
+        request,
+        env,
+        requestId,
+        "image",
+        readJson
+      );
     }
 
     // Quota-restricted public inference endpoint.

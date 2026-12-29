@@ -981,3 +981,302 @@
     justify-content: flex-end;
   }
 }
+
+/* ========================================
+   UPGRADE 2
+   KNOWLEDGE AND AGENTIC INTELLIGENCE
+   ======================================== */
+
+.aq-intel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.aq-intel > .aq-notice,
+.aq-intel > .aq-alert {
+  margin-bottom: 0;
+}
+
+.aq-intel .aq-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.aq-intel .aq-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-weight: 500;
+}
+
+.aq-intel .aq-fields textarea {
+  display: block;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 400;
+}
+
+.aq-intel .aq-fields input {
+  width: 100%;
+  font-weight: 400;
+}
+
+.aq-intel .aq-fields input[type="file"] {
+  overflow: hidden;
+}
+
+.aq-intel .aq-fields h2 {
+  margin-top: 0;
+}
+
+.aq-intel-tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+.aq-doc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  min-width: 0;
+}
+
+.aq-doc > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.aq-doc strong {
+  display: block;
+  font-size: 14px;
+}
+
+.aq-doc small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.aq-intel details {
+  overflow-wrap: anywhere;
+}
+
+.aq-intel summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 10px 0;
+}
+
+.aq-passage {
+  font-family: ui-monospace, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 14px;
+  margin: 10px 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* SOURCE CITATIONS */
+
+.aq-source {
+  margin-top: 13px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.aq-source-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.aq-source-head strong {
+  font-size: 13px;
+}
+
+.aq-source-head span {
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.aq-source p {
+  margin-top: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+/* AGENT PIPELINE */
+
+.aq-intel-pipeline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.aq-intel-pipeline span {
+  font-size: 12px;
+}
+
+.aq-intel-pipeline span:not([aria-hidden]) {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 9px 12px;
+  background: var(--panel);
+  font-weight: 500;
+}
+
+.aq-intel-pipeline span[aria-hidden] {
+  color: var(--muted);
+}
+
+/* EXECUTION GRAPH */
+
+.aq-trace {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+}
+
+.aq-trace li {
+  position: relative;
+  display: grid;
+  grid-template-columns:
+    30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 13px;
+  min-height: 72px;
+  padding: 12px 0;
+}
+
+.aq-trace li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  height: 100%;
+  width: 1px;
+  background: var(--border);
+  z-index: 0;
+}
+
+.aq-stage-dot {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  position: relative;
+  z-index: 1;
+}
+
+.aq-stage-dot.success {
+  color: #29966a;
+}
+
+.aq-stage-dot.error {
+  color: var(--warn);
+}
+
+.aq-trace strong {
+  display: block;
+  font-size: 14px;
+}
+
+.aq-trace small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.aq-stage-time {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* AUDIT HISTORY */
+
+.aq-audit-row {
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.aq-audit-row summary {
+  font-size: 13px;
+}
+
+.aq-audit-row p {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .aq-intel {
+    gap: 12px;
+  }
+
+  .aq-intel-pipeline {
+    gap: 6px;
+  }
+
+  .aq-intel-pipeline
+    span:not([aria-hidden]) {
+    padding: 7px 9px;
+  }
+
+  .aq-source {
+    padding: 12px;
+  }
+
+  .aq-trace li {
+    gap: 9px;
+  }
+
+  .aq-trace strong {
+    font-size: 12px;
+  }
+}

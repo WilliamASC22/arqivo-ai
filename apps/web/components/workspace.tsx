@@ -11,6 +11,7 @@ import {
 import Link from "next/link";
 
 import MessageMarkdown from "./message-markdown";
+import Intelligence from "./intelligence";
 
 import {
   loadChats,
@@ -36,7 +37,10 @@ type View =
   | "image"
   | "catalog"
   | "metrics"
-  | "settings";
+  | "settings"
+  | "knowledge"
+  | "agents"
+  | "case";
 
 type Model = {
   key: string;
@@ -75,6 +79,32 @@ const pages: Record<
     icon: string;
   }
 > = {
+  knowledge: {
+    label: "Knowledge",
+
+    subtitle:
+      "Build knowledge bases, retrieve evidence and ask grounded questions.",
+
+    icon: "book",
+  },
+
+  agents: {
+    label: "AI Agents",
+
+    subtitle:
+      "Execute intelligent multi-stage workflows with validated tools.",
+
+    icon: "robot",
+  },
+
+  case: {
+    label: "Case Intelligence",
+
+    subtitle:
+      "Prepare, analyze and review structured cases.",
+
+    icon: "brief",
+  },
   overview: {
     label: "Overview",
     subtitle: "Your intelligence workspace",
@@ -539,16 +569,26 @@ export default function Workspace() {
   }, []);
 
   useEffect(() => {
-    if (ready) {
-      try {
+    if (!ready) return;
+
+    let frame: number | undefined;
+
+    try {
         saveChats(chats);
-      } catch {
+    } catch {
+        frame = requestAnimationFrame(() => {
         setStorageError(
-          "Could not save chat history. Export important conversations before closing."
+            "Could not save chat history. Export important conversations before closing."
         );
-      }
+        });
     }
-  }, [chats, ready]);
+
+    return () => {
+        if (frame !== undefined) {
+        cancelAnimationFrame(frame);
+        }
+    };
+    }, [chats, ready]);
 
   useEffect(() => {
     if (ready) {
@@ -576,11 +616,11 @@ export default function Workspace() {
     conversation?.messages ?? [];
 
   function navigate(nextView: View) {
-    location.hash = nextView;
+    window.location.assign(`#${nextView}`);
     setView(nextView);
     setMenu(false);
     setError("");
-  }
+    }
 
   function newChat() {
     if (lock.current) return;
@@ -633,7 +673,7 @@ export default function Workspace() {
     setBusy(true);
     setView("chat");
 
-    location.hash = "chat";
+    window.location.assign("#chat");
 
     setActive(id);
 
@@ -1191,8 +1231,12 @@ export default function Workspace() {
             INTELLIGENCE
           </div>
 
+          {nav("knowledge")}
+          {nav("agents")}
+          {nav("case")}
+
           {future(
-            upcoming.slice(0, 5)
+              upcoming.slice(3, 5)
           )}
 
           <div className="aq-section">
@@ -1286,6 +1330,9 @@ export default function Workspace() {
                   [
                     "chat",
                     "image",
+                    "knowledge",
+                    "agents",
+                    "case",
                     "catalog",
                     "metrics",
                   ] as View[]
@@ -1312,7 +1359,7 @@ export default function Workspace() {
                 ))}
 
                 {upcoming
-                  .slice(0, 4)
+                  .slice(3, 4)
                   .map((item) => (
                     <div
                       className="aq-card aq-planned"
@@ -1349,7 +1396,7 @@ export default function Workspace() {
                   <dd>Local browser storage</dd>
 
                   <dt>Vector search</dt>
-                  <dd>Planned · v0.6</dd>
+                  <dd>Local semantic vector index</dd>
                 </dl>
               </section>
             </>
@@ -1792,6 +1839,21 @@ export default function Workspace() {
             </>
           )}
 
+          {/* KNOWLEDGE AND AGENTS */}
+
+          {(
+            view === "knowledge" ||
+            view === "agents" ||
+            view === "case"
+          ) && (
+            <Intelligence
+              key={view}
+              mode={view}
+              verified={verified}
+              disabled={busy}
+            />
+          )}
+
           {/* MODEL CATALOG */}
 
           {view === "catalog" && (
@@ -1887,6 +1949,42 @@ export default function Workspace() {
               ))}
             </>
           )}
+
+            {view === "catalog" && (
+                <section className="aq-card">
+                <Icon name="book" />
+
+                <h2>
+                    BGE Small English v1.5
+                </h2>
+
+                <p>
+                    Text embedding model used
+                    for document indexing,
+                    vector search and
+                    retrieval-augmented
+                    generation.
+                </p>
+
+                <small>
+                    BAAI · Cloudflare Workers AI
+                    · 384 dimensions
+                </small>
+
+                <code className="aq-model-id">
+                    @cf/baai/bge-small-en-v1.5
+                </code>
+
+                <button
+                    className="aq-button"
+                    onClick={() =>
+                    navigate("knowledge")
+                    }
+                >
+                    Open Knowledge
+                </button>
+                </section>
+            )}
 
           {/* LLMOPS */}
 
@@ -2199,7 +2297,7 @@ export default function Workspace() {
           )}
 
           <footer className="aq-footer">
-            Arqivo AI v0.5.0 · Built on
+            Arqivo AI v0.6.0 · Built on
             Cloudflare Workers AI and Next.js
           </footer>
         </main>

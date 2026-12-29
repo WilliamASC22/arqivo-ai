@@ -485,7 +485,10 @@ export async function workspaceMetrics(
   request: Request,
   env: PublicBindings
 ) {
-  const db = requireAccess(request, env);
+  const db = requireAccess(
+    request,
+    env
+  );
 
   const day = new Date()
     .toISOString()
@@ -498,7 +501,9 @@ export async function workspaceMetrics(
       WHERE utc_day = ?1
     `)
     .bind(day)
-    .first<{ reserved: number }>();
+    .first<{
+      reserved: number;
+    }>();
 
   const events = await db
     .prepare(`
@@ -511,8 +516,29 @@ export async function workspaceMetrics(
         SUM(total_tokens) AS tokens
 
       FROM workspace_events
+
       WHERE utc_day = ?1
+
       GROUP BY kind, model, status
+
+      UNION ALL
+
+      SELECT
+        a.action AS kind,
+        'Intelligence workflow' AS model,
+        a.status,
+        COUNT(*) AS requests,
+        ROUND(AVG(a.duration_ms)) AS averageMs,
+        NULL AS tokens
+
+      FROM intelligence_runs a
+
+      JOIN inference_reservations r
+        ON r.request_id = a.request_id
+
+      WHERE r.utc_day = ?1
+
+      GROUP BY a.action, a.status
     `)
     .bind(day)
     .all();

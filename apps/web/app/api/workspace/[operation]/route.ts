@@ -188,7 +188,8 @@ export async function POST(
 
   if (
     operation !== "chat" &&
-    operation !== "image"
+    operation !== "image" &&
+    operation !== "intelligence"
   ) {
     return json(
       { error: "Not found." },

@@ -108,3 +108,53 @@ Workers AI, and Cloudflare D1.
 - Inference monitoring
 - Responsive application interface
 - Dark and light themes
+
+
+---
+
+## Knowledge and Agentic Intelligence — v0.6.0
+
+### New Workspaces
+
+- Knowledge
+- AI Agents
+- Case Intelligence
+- Case Builder
+- Execution Audit
+
+### Retrieval-Augmented Generation
+
+Implemented document chunking, batched
+384-dimensional embeddings, quantized
+vector storage, cosine-similarity
+retrieval and source-grounded generation.
+
+### Agentic Intelligence
+
+Implemented bounded multi-agent
+orchestration, structured tool selection,
+allowlisted function execution and
+instrumented execution graphs.
+
+### Case Intelligence
+
+Implemented structured case packets,
+missing information checks, deterministic
+deadline calculation, AI risk review
+and professional response drafting.
+
+### Observability
+
+Extended Cloudflare D1 audit logging
+and LLMOps monitoring to cover knowledge
+and agentic workflows.
+
+### Automated Testing
+
+Added 14 intelligence engine tests
+covering retrieval, embeddings, tool
+validation, authorization, quotas,
+agent execution and audit isolation.
+
+See [Upgrade 2 documentation](docs/upgrade-2.md)
+for architecture and implementation details.

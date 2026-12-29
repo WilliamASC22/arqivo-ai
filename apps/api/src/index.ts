@@ -27,7 +27,11 @@ import {
   IMAGE_MODELS,
 } from "./services/workspace";
 
-const VERSION = "0.5.0";
+import {
+  handleIntelligence,
+} from "./services/intelligence";
+
+const VERSION = "0.6.0";
 const MAX_BODY_BYTES = 65536;
 
 interface RuntimeBindings extends PublicBindings {
@@ -200,6 +204,19 @@ export async function handleRequest(
         env,
         requestId,
         "image",
+        readJson
+      );
+    }
+
+    // Knowledge and agentic intelligence.
+    if (
+      request.method === "POST" &&
+      url.pathname === "/api/v1/workspace/intelligence"
+    ) {
+      return await handleIntelligence(
+        request,
+        env,
+        requestId,
         readJson
       );
     }

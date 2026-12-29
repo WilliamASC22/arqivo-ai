@@ -1280,3 +1280,195 @@
     font-size: 12px;
   }
 }
+
+
+/* ========================================
+   UPGRADE 3
+   MULTIMODAL AI AND PRODUCTIVITY
+   ======================================== */
+
+.aq-productivity {
+  min-width: 0;
+}
+
+.aq-productivity .aq-fields {
+  gap: 17px;
+}
+
+.aq-productivity .aq-fields select {
+  width: 100%;
+}
+
+.aq-productivity .aq-fields > .aq-button {
+  align-self: flex-start;
+}
+
+.aq-productivity .aq-fields > .aq-primary {
+  align-self: stretch;
+}
+
+.aq-productivity .aq-fields small {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* MEDIA PREVIEW */
+
+.aq-media-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px;
+  min-height: 170px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.aq-media-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.aq-file-label {
+  display: block;
+  padding: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+
+.aq-productivity audio {
+  display: block;
+  width: 100%;
+  margin: 18px 0;
+}
+
+/* RESULT HEADER */
+
+.aq-result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.aq-result-head h2 {
+  margin: 0;
+}
+
+/* WORKFLOW BUILDER */
+
+.aq-workflow-stages {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.aq-workflow-stages label {
+  min-width: 0;
+}
+
+/* DATA ANALYTICS */
+
+.aq-stat-tile {
+  padding: 18px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.aq-stat-tile h2 {
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+.aq-chart-row {
+  margin-top: 18px;
+}
+
+.aq-chart-row > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+
+.aq-chart-row span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.aq-chart-row strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.aq-chart-track {
+  height: 15px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.aq-chart-bar {
+  height: 100%;
+  background: #818cf8;
+  border-radius: 5px;
+}
+
+.aq-productivity .aq-table td {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* RESEARCH SOURCES */
+
+.aq-research-link {
+  display: inline-block;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline !important;
+  margin-top: 6px;
+  text-underline-offset: 3px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .aq-workflow-stages {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .aq-stat-tile {
+    padding: 13px;
+  }
+
+  .aq-stat-tile h2 {
+    font-size: 23px;
+  }
+
+  .aq-media-preview img {
+    max-height: 300px;
+  }
+
+  .aq-productivity .aq-fields {
+    gap: 14px;
+  }
+}

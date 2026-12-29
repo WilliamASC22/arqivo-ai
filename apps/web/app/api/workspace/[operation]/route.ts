@@ -189,7 +189,8 @@ export async function POST(
   if (
     operation !== "chat" &&
     operation !== "image" &&
-    operation !== "intelligence"
+    operation !== "intelligence" &&
+    operation !== "productivity"
   ) {
     return json(
       { error: "Not found." },
@@ -261,7 +262,10 @@ export async function POST(
   try {
     const body = await readLimitedJson(
       request,
-      32768
+
+      operation === "productivity"
+          ? 1_000_000
+          : 32768
     );
 
     const response = await fetch(

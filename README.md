@@ -156,5 +156,36 @@ covering retrieval, embeddings, tool
 validation, authorization, quotas,
 agent execution and audit isolation.
 
-See [Upgrade 2 documentation](docs/upgrade-2.md)
-for architecture and implementation details.
+---
+
+## Multimodal AI and Productivity — v0.7.0
+
+Arqivo AI now includes specialized
+multimodal and productivity workspaces.
+
+### Multimodal Capabilities
+
+- Image understanding
+- AI-assisted optical character recognition
+- Local PDF text extraction
+- Speech recognition
+- Text-to-speech synthesis
+
+### Productivity Capabilities
+
+- Source-grounded encyclopedia research
+- Coding assistance
+- Writing assistance
+- Study assistance
+- Deterministic CSV data analytics
+- Reusable sequential AI workflows
+
+### Engineering Highlights
+
+- Browser-local media preprocessing
+- Dedicated bounded media requests
+- Deterministic statistical calculations
+- Fixed-source research retrieval
+- Validated workflow execution
+- Metadata-only inference telemetry
+- Shared atomic quota enforcement

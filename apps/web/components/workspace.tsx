@@ -12,6 +12,7 @@ import Link from "next/link";
 
 import MessageMarkdown from "./message-markdown";
 import Intelligence from "./intelligence";
+import Productivity from "./productivity";
 
 import {
   loadChats,
@@ -40,7 +41,16 @@ type View =
   | "settings"
   | "knowledge"
   | "agents"
-  | "case";
+  | "case"
+  | "vision"
+  | "documents"
+  | "audio"
+  | "research"
+  | "code"
+  | "writing"
+  | "study"
+  | "analytics"
+  | "workflow";
 
 type Model = {
   key: string;
@@ -79,6 +89,88 @@ const pages: Record<
     icon: string;
   }
 > = {
+
+  vision: {
+    label: "Vision",
+
+    subtitle:
+      "Understand images and extract visual information.",
+
+    icon: "eye",
+  },
+
+  documents: {
+    label: "Documents",
+
+    subtitle:
+      "Extract, summarize and analyze document text.",
+
+    icon: "doc",
+  },
+
+  audio: {
+    label: "Audio",
+
+    subtitle:
+      "Transcribe audio and generate natural speech.",
+
+    icon: "audio",
+  },
+
+  research: {
+    label: "Research",
+
+    subtitle:
+      "Retrieve encyclopedia sources and synthesize information.",
+
+    icon: "search",
+  },
+
+  code: {
+    label: "Code",
+
+    subtitle:
+      "Generate, explain, debug and review software.",
+
+    icon: "code",
+  },
+
+  writing: {
+    label: "Writing",
+
+    subtitle:
+      "Draft and refine professional written content.",
+
+    icon: "pen",
+  },
+
+  study: {
+    label: "Study",
+
+    subtitle:
+      "Learn concepts and generate practice material.",
+
+    icon: "study",
+  },
+
+  analytics: {
+    label: "Analytics",
+
+    subtitle:
+      "Explore datasets and calculate descriptive statistics.",
+
+    icon: "chart",
+  },
+
+  workflow: {
+    label: "Workflows",
+
+    subtitle:
+      "Configure and execute reusable AI pipelines.",
+
+    icon: "workflow",
+  },
+
   knowledge: {
     label: "Knowledge",
 
@@ -138,6 +230,17 @@ const pages: Record<
 };
 
 const icons: Record<string, ReactNode> = {
+
+  pen: (
+    <path d="m14 5 5 5M4 20l4.5-1 12-12a2.2 2.2 0 0 0-3-3l-12 12L4 20Z" />
+  ),
+
+  study: (
+    <>
+      <path d="m2 9 10-5 10 5-10 5-10-5Z" />
+      <path d="M6 11v6q6 4 12 0v-6M22 9v7" />
+    </>
+  ),
   grid: (
     <>
       <rect x="3" y="3" width="7" height="7" rx="1" />
@@ -1235,17 +1338,20 @@ export default function Workspace() {
           {nav("agents")}
           {nav("case")}
 
-          {future(
-              upcoming.slice(3, 5)
-          )}
+          {nav("research")}
+          {nav("workflow")}
 
           <div className="aq-section">
             TOOLS
           </div>
 
-          {future(
-            upcoming.slice(5, 10)
-          )}
+          {nav("documents")}
+          {nav("vision")}
+          {nav("audio")}
+          {nav("code")}
+          {nav("writing")}
+          {nav("study")}
+          {nav("analytics")}
 
           <div className="aq-section">
             DEVELOPER
@@ -1333,6 +1439,15 @@ export default function Workspace() {
                     "knowledge",
                     "agents",
                     "case",
+                    "research",
+                    "workflow",
+                    "documents",
+                    "vision",
+                    "audio",
+                    "code",
+                    "writing",
+                    "study",
+                    "analytics",
                     "catalog",
                     "metrics",
                   ] as View[]
@@ -1359,7 +1474,7 @@ export default function Workspace() {
                 ))}
 
                 {upcoming
-                  .slice(3, 4)
+                  .slice(10, 11)
                   .map((item) => (
                     <div
                       className="aq-card aq-planned"
@@ -1854,6 +1969,27 @@ export default function Workspace() {
             />
           )}
 
+          {/* MULTIMODAL AND PRODUCTIVITY */}
+
+          {(
+            view === "vision" ||
+            view === "documents" ||
+            view === "audio" ||
+            view === "research" ||
+            view === "code" ||
+            view === "writing" ||
+            view === "study" ||
+            view === "analytics" ||
+            view === "workflow"
+          ) && (
+            <Productivity
+              key={view}
+              mode={view}
+              verified={verified}
+              disabled={busy}
+            />
+          )}
+
           {/* MODEL CATALOG */}
 
           {view === "catalog" && (
@@ -1986,6 +2122,111 @@ export default function Workspace() {
                 </section>
             )}
 
+          {/* MULTIMODAL MODEL REGISTRY */}
+
+          {view === "catalog" && (
+            <section>
+              <h2 className="aq-gallery-title">
+                Multimodal models
+              </h2>
+
+              <div className="aq-card-grid">
+                {[
+                  {
+                    name:
+                      "Llama 3.2 Vision 11B",
+
+                    id:
+                      "@cf/meta/llama-3.2-11b-vision-instruct",
+
+                    developer:
+                      "Meta",
+
+                    description:
+                      "Image understanding, visual questions and AI-assisted OCR.",
+
+                    icon:
+                      "eye",
+
+                    target:
+                      "vision" as View,
+                  },
+                  {
+                    name:
+                      "Whisper Large V3 Turbo",
+
+                    id:
+                      "@cf/openai/whisper-large-v3-turbo",
+
+                    developer:
+                      "OpenAI",
+
+                    description:
+                      "Automatic speech recognition and transcription.",
+
+                    icon:
+                      "audio",
+
+                    target:
+                      "audio" as View,
+                  },
+                  {
+                    name:
+                      "Deepgram Aura-2",
+
+                    id:
+                      "@cf/deepgram/aura-2-en",
+
+                    developer:
+                      "Deepgram",
+
+                    description:
+                      "English text-to-speech generation.",
+
+                    icon:
+                      "audio",
+
+                    target:
+                      "audio" as View,
+                  },
+                ].map(item => (
+                  <article
+                    className="aq-card"
+                    key={item.id}
+                  >
+                    <Icon name={item.icon} />
+
+                    <h2>
+                      {item.name}
+                    </h2>
+
+                    <p>
+                      {item.description}
+                    </p>
+
+                    <small>
+                      {item.developer}
+                      {" · Workers AI"}
+                    </small>
+
+                    <code className="aq-model-id">
+                      {item.id}
+                    </code>
+
+                    <button
+                      className="aq-button"
+                      onClick={() =>
+                        navigate(item.target)
+                      }
+                    >
+                      Open workspace
+                    </button>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+          
           {/* LLMOPS */}
 
           {view === "metrics" && (
@@ -2297,7 +2538,7 @@ export default function Workspace() {
           )}
 
           <footer className="aq-footer">
-            Arqivo AI v0.6.0 · Built on
+            Arqivo AI v0.7.0 · Built on
             Cloudflare Workers AI and Next.js
           </footer>
         </main>

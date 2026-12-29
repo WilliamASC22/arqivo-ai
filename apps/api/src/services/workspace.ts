@@ -539,6 +539,29 @@ export async function workspaceMetrics(
       WHERE r.utc_day = ?1
 
       GROUP BY a.action, a.status
+
+
+      UNION ALL
+
+      SELECT
+        p.action AS kind,
+        p.model,
+        p.status,
+        COUNT(*) AS requests,
+        ROUND(AVG(p.duration_ms)) AS averageMs,
+        NULL AS tokens
+
+      FROM productivity_runs p
+
+      JOIN inference_reservations r
+        ON r.request_id = p.request_id
+
+      WHERE r.utc_day = ?1
+
+      GROUP BY
+        p.action,
+        p.model,
+        p.status
     `)
     .bind(day)
     .all();

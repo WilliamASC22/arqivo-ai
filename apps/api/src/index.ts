@@ -31,7 +31,11 @@ import {
   handleIntelligence,
 } from "./services/intelligence";
 
-const VERSION = "0.6.0";
+import {
+  handleProductivity,
+} from "./services/productivity";
+
+const VERSION = "0.7.0";
 const MAX_BODY_BYTES = 65536;
 
 interface RuntimeBindings extends PublicBindings {
@@ -52,7 +56,8 @@ function json(
 }
 
 async function readJson(
-  request: Request
+  request: Request,
+  maxBytes = MAX_BODY_BYTES
 ): Promise<unknown> {
   if (
     !request.headers
@@ -89,7 +94,7 @@ async function readJson(
 
       total += value.byteLength;
 
-      if (total > MAX_BODY_BYTES) {
+      if (total > maxBytes) {
         await reader.cancel();
 
         throw new ApiError(
@@ -218,6 +223,23 @@ export async function handleRequest(
         env,
         requestId,
         readJson
+      );
+    }
+
+    // Multimodal and productivity inference.
+    if (
+      request.method === "POST" &&
+      url.pathname === "/api/v1/workspace/productivity"
+    ) {
+      return await handleProductivity(
+        request,
+        env,
+        requestId,
+
+        req => readJson(
+          req,
+          1_000_000
+        )
       );
     }
 

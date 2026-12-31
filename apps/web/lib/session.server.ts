@@ -5,7 +5,8 @@ import {
   timingSafeEqual,
 } from "node:crypto";
 
-export const SESSION_COOKIE = "arqivo_session";
+export const SESSION_COOKIE =
+  "arqivo_session_v2";
 
 export const SESSION_TTL_SECONDS =
   24 * 60 * 60;

@@ -1,191 +1,259 @@
-## Implemented Features
+# Arqivo AI
 
-### Platform Infrastructure
+### A unified multimodal AI and agentic intelligence platform
 
-- Next.js frontend
-- TypeScript Cloudflare Workers backend
-- Secure service-to-service authentication
-- Server-side API proxy
-- Versioned REST API
-- Free-tier serverless architecture
+Arqivo AI is a full-stack TypeScript
+application combining conversational AI,
+creative generation, knowledge retrieval,
+multi-agent orchestration, multimodal
+processing and AI evaluation in one
+integrated workspace.
 
-### AI Inference Engine
+**Live application:**
 
-- Centralized AI model registry
-- Multiple LLM integrations
-- Google Gemma 4, Meta Llama 3.3 and Qwen Coder
-- Provider abstraction using the Adapter pattern
-- Automatic rule-based model routing
-- Manual model selection
-- Request validation and model allowlisting
-- Configurable inference parameters
-- Standardized AI response normalization
-- Provider-reported token usage
-- Inference latency tracking
-- Unique request identifiers
-- Structured error handling
-- Dynamic model catalog endpoint
+https://arqivo-ai.vercel.app
 
-### Testing and Reliability
+## Project Highlights
 
-- Automated Vitest test suite
-- Model routing tests
-- Request validation tests
-- Response normalization tests
-- Mocked inference provider tests
-- API authentication tests
-- TypeScript type checking
-- Next.js production build verification
+- Multi-model inference and task-based routing
+- Conversational AI with persistent local history
+- Text-to-image generation
+- Retrieval-augmented generation
+- Real 384-dimensional embeddings
+- Quantized semantic vector retrieval
+- Multi-stage agent orchestration
+- Validated deterministic tool execution
+- Structured Case Intelligence workflows
+- Image understanding and AI-assisted OCR
+- Browser-local PDF text extraction
+- Speech recognition and synthesis
+- Source-grounded encyclopedia research
+- Deterministic CSV analytics
+- Reusable sequential AI workflows
+- Model and pipeline evaluation
+- Execution telemetry and audit records
+- Expiring provider approvals
+- Atomic quota and compute governance
 
-### Security
+## Technology Stack
 
-Live inference remains restricted to the local
-development environment until public access controls,
-persistent quotas and rate limiting are implemented.
+| Layer | Technology |
+| --- | --- |
+| Frontend | Next.js, React, TypeScript |
+| Backend | Cloudflare Workers |
+| AI inference | Cloudflare Workers AI |
+| Database | Cloudflare D1 |
+| Visitor verification | Cloudflare Turnstile |
+| Authentication | Signed anonymous sessions |
+| Document extraction | Mozilla PDF.js |
+| Research | Wikimedia REST API |
+| Automated testing | Vitest |
+| CI | GitHub Actions |
+| Frontend hosting | Vercel |
 
-### Anonymous Authentication and Security
+## Architecture
 
-- Cloudflare Turnstile integration
-- Server-side challenge verification
-- Cryptographically signed anonymous sessions
-- HMAC-SHA256 session authentication
-- Timing-safe signature comparison
-- Secure HttpOnly cookie configuration
-- Session expiration
-- Request origin validation
-- Dedicated visitor verification interface
-- Automated authentication tests
+```mermaid
+flowchart LR
+    A[Next.js Workspace]
+    B[Authenticated API Proxy]
+    C[Cloudflare Worker]
+    D[Quota and Provider Governance]
+    E[Workers AI]
+    F[(D1 Telemetry)]
+    G[(Browser Storage)]
 
-Visitor authentication is currently available
-in the local development environment.
+    A --> B --> C --> D --> E
+    C --> F
+    D --> F
+    A --> G
+```
 
-Public inference remains disabled until
-persistent quota enforcement is integrated.
+## Workspaces
 
-### Public AI Infrastructure
+| Workspace | Purpose |
+| --- | --- |
+| Overview | Unified application dashboard |
+| AI Chat | Conversational model inference |
+| Image Studio | Text-to-image generation |
+| Knowledge | Semantic retrieval and RAG |
+| AI Agents | Planner and tool execution pipelines |
+| Case Intelligence | Structured evidence review and drafting |
+| Research | Linked encyclopedia source retrieval |
+| Workflows | Configurable sequential operations |
+| Documents | PDF and text analysis |
+| Vision | Image understanding and OCR |
+| Audio | Transcription and speech synthesis |
+| Code | Programming assistance |
+| Writing | Drafting and editing |
+| Study | Educational assistance |
+| Analytics | Local CSV calculations and AI interpretation |
+| Model Catalog | Model metadata and capabilities |
+| Evaluation Lab | Model and pipeline evaluation |
+| Cost Governance | Provider policy and compute monitoring |
+| LLMOps | Execution metadata and performance telemetry |
+| Settings | Workspace and local storage controls |
 
-- Public AI demonstration workspace
-- Production Turnstile integration
-- Anonymous signed visitor sessions
-- Separate public and private API credentials
-- Atomic D1 quota enforcement
-- Global and per-visitor usage restrictions
-- Backend-controlled model parameters
-- Bounded JSON request handling
-- Emergency public inference shutdown
-- Automated security regression tests
+Live availability depends on current
+provider approvals, account limits and
+model availability.
 
-
----
-
-## Unified AI Platform — v0.5.0
-
-Arqivo AI is a unified AI workspace built
-with Next.js, TypeScript, Cloudflare
-Workers AI, and Cloudflare D1.
-
-### Current Workspaces
-
-- Overview
-- AI Chat
-- Image Studio
-- AI Playground (development)
-- Model Catalog
-- LLMOps
-- Settings
-
-### Platform Capabilities
-
-- Multi-model inference
-- Automatic model routing
-- Conversational context
-- Streaming responses
-- Persistent local conversation history
-- Image generation
-- Persistent image gallery
-- Anonymous visitor verification
-- Atomic usage quotas
-- Inference monitoring
-- Responsive application interface
-- Dark and light themes
-
-
----
-
-## Knowledge and Agentic Intelligence — v0.6.0
-
-### New Workspaces
-
-- Knowledge
-- AI Agents
-- Case Intelligence
-- Case Builder
-- Execution Audit
+## Engineering Design
 
 ### Retrieval-Augmented Generation
 
-Implemented document chunking, batched
-384-dimensional embeddings, quantized
-vector storage, cosine-similarity
-retrieval and source-grounded generation.
+Documents are divided into overlapping
+passages and embedded using a dedicated
+embedding model.
+
+Compact vectors are persisted locally.
+Questions are embedded and compared
+against indexed passages using cosine
+similarity.
+
+Retrieved evidence is provided to the
+generation model alongside source labels.
 
 ### Agentic Intelligence
 
-Implemented bounded multi-agent
-orchestration, structured tool selection,
-allowlisted function execution and
-instrumented execution graphs.
+The orchestration engine separates
+planning, validated function selection,
+deterministic tool execution and final
+response generation.
 
-### Case Intelligence
+Execution stages are recorded with
+measured durations and outcomes.
 
-Implemented structured case packets,
-missing information checks, deterministic
-deadline calculation, AI risk review
-and professional response drafting.
+### AI Evaluation
 
-### Observability
+The Evaluation Lab compares models using
+controlled fixtures and deterministic
+scoring.
 
-Extended Cloudflare D1 audit logging
-and LLMOps monitoring to cover knowledge
-and agentic workflows.
+Retrieval and agent pipelines can also
+be evaluated using known expected results.
 
-### Automated Testing
+Reports contain actual outputs and
+measurements and can be exported as JSON.
 
-Added 14 intelligence engine tests
-covering retrieval, embeddings, tool
-validation, authorization, quotas,
-agent execution and audit isolation.
+### Security and Cost Governance
 
----
+The application uses signed visitor
+sessions, Turnstile, same-origin checks,
+server-side secrets, atomic request
+reservations, bounded model execution
+and provider allowlisting.
 
-## Multimodal AI and Productivity — v0.7.0
+The inference binding is protected by
+an expiring provider approval policy,
+a master kill switch, daily estimated
+compute reserves and provider suspension
+records.
 
-Arqivo AI now includes specialized
-multimodal and productivity workspaces.
+The application targets free-tier
+operation, but estimated compute budgets
+are not exact provider billing caps.
 
-### Multimodal Capabilities
+## Repository Structure
 
-- Image understanding
-- AI-assisted optical character recognition
-- Local PDF text extraction
-- Speech recognition
-- Text-to-speech synthesis
+```text
+arqivo-ai/
+  apps/
+    api/
+      migrations/
+      src/
+        models/
+        providers/
+        security/
+        services/
+        types/
+        utils/
+      tests/
+    web/
+      app/
+      components/
+      lib/
+      public/
+  docs/
+  scripts/
+  .github/
+    workflows/
+```
 
-### Productivity Capabilities
+## Local Development
 
-- Source-grounded encyclopedia research
-- Coding assistance
-- Writing assistance
-- Study assistance
-- Deterministic CSV data analytics
-- Reusable sequential AI workflows
+Install API dependencies and validate:
 
-### Engineering Highlights
+```bash
+cd apps/api
+npm ci
+npm test
+npm run typecheck
+```
 
-- Browser-local media preprocessing
-- Dedicated bounded media requests
-- Deterministic statistical calculations
-- Fixed-source research retrieval
-- Validated workflow execution
-- Metadata-only inference telemetry
-- Shared atomic quota enforcement
+Apply local database migrations:
+
+```bash
+npx wrangler d1 migrations apply arqivo-ai-db --local
+```
+
+Install web dependencies and validate:
+
+```bash
+cd ../web
+npm ci
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+Live inference requires the relevant
+Cloudflare bindings, environment
+configuration and approved models.
+
+Never commit private environment files.
+
+## Documentation
+
+- [System architecture](docs/architecture.md)
+- [Operations runbook](docs/operations.md)
+- [Upgrade 1](docs/upgrade-1.md)
+- [Upgrade 2](docs/upgrade-2.md)
+- [Upgrade 3](docs/upgrade-3.md)
+- [Upgrade 4](docs/upgrade-4.md)
+- [Development history](docs/development-history.md)
+
+## Responsible AI
+
+Arqivo is an educational software
+engineering demonstration.
+
+Model outputs may be inaccurate.
+Human review is required for important
+decisions.
+
+Use non-confidential demonstration data.
+
+[Responsible AI and privacy](https://arqivo-ai.vercel.app/responsible-ai)
+
+## Attribution
+
+Built with Llama.
+
+Arqivo integrates hosted third-party
+models and open-source software.
+Third-party components remain subject
+to their respective licenses.
+
+See the applicable provider documentation
+before enabling any model.
+
+## Project Status
+
+v1.0.0 — Flagship Portfolio Release

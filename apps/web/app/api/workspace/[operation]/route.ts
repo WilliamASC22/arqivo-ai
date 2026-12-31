@@ -82,7 +82,7 @@ export async function GET(
   }
 
   if (
-    !["health", "catalog", "metrics"].includes(
+    !["health", "catalog", "metrics", "governance",].includes(
       operation
     )
   ) {
@@ -150,7 +150,9 @@ export async function GET(
     const path =
       operation === "health"
         ? "health"
-        : "workspace/metrics";
+        : operation === "governance"
+            ? "workspace/governance"
+            : "workspace/metrics";
 
     const response = await fetch(
       `${url}/api/v1/${path}`,
@@ -190,7 +192,8 @@ export async function POST(
     operation !== "chat" &&
     operation !== "image" &&
     operation !== "intelligence" &&
-    operation !== "productivity"
+    operation !== "productivity" &&
+    operation !== "evaluation"
   ) {
     return json(
       { error: "Not found." },

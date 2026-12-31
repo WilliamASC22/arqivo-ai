@@ -220,6 +220,10 @@ export function getProviderErrorCode(
 export function mapProviderError(
   error: unknown
 ): ApiError {
+
+  if (error instanceof ApiError) {
+    return error;
+  }
   const code = getProviderErrorCode(error);
 
   if (code === 3036) {

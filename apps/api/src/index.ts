@@ -35,7 +35,17 @@ import {
   handleProductivity,
 } from "./services/productivity";
 
-const VERSION = "0.7.0";
+import {
+  governedAI,
+  governanceStatus,
+  type GovernanceConfig,
+} from "./security/governance";
+
+import {
+  handleEvaluation,
+} from "./services/evaluation";
+
+const VERSION = "1.0.0";
 const MAX_BODY_BYTES = 65536;
 
 interface RuntimeBindings extends PublicBindings {
@@ -243,6 +253,19 @@ export async function handleRequest(
       );
     }
 
+    // Evaluation and model benchmarking.
+    if (
+      request.method === "POST" &&
+      url.pathname === "/api/v1/workspace/evaluation"
+    ) {
+      return await handleEvaluation(
+        request,
+        env,
+        requestId,
+        readJson
+      );
+    }
+
     // Quota-restricted public inference endpoint.
     if (
       request.method === "POST" &&
@@ -364,22 +387,130 @@ export async function handleRequest(
   }
 }
 
+export async function handleGovernedRequest(
+  request: Request,
+  env: RuntimeBindings & GovernanceConfig
+): Promise<Response> {
+
+  const path =
+    new URL(request.url).pathname;
+
+  /*
+    Read-only status endpoint.
+    No prompts, secrets or visitor
+    identities are returned.
+  */
+
+  if (
+    request.method === "GET" &&
+    path === "/api/v1/workspace/governance"
+  ) {
+    try {
+      return json(
+        await governanceStatus(
+          env.DB,
+          env
+        )
+      );
+
+    } catch {
+      return json(
+        {
+          success: false,
+
+          error:
+            "Governance status unavailable.",
+        },
+        503
+      );
+    }
+  }
+
+  /*
+    Disable legacy private live routes.
+
+    They previously had no shared
+    public visitor quota.
+  */
+
+  if (
+    request.method === "POST" &&
+    (
+      path === "/api/v1/advanced" ||
+      path === "/api/v1/chat"
+    )
+  ) {
+    return json(
+      {
+        success: false,
+
+        code:
+          "LEGACY_INFERENCE_DISABLED",
+
+        error:
+          "Use the quota-protected Arqivo workspace.",
+      },
+      403
+    );
+  }
+
+  /*
+    Every inference service receives
+    the governed binding, not the
+    underlying raw provider binding.
+  */
+
+  return handleRequest(
+    request,
+    {
+      ...env,
+
+      AI: governedAI(
+        env.AI,
+        env.DB,
+        env
+      ),
+    }
+  );
+}
+
 export default {
   async fetch(
     request: Request,
-    env: Env & {
+    env: Env & GovernanceConfig & {
       API_SHARED_SECRET?: string;
       PUBLIC_API_SECRET?: string;
     }
   ): Promise<Response> {
-    return handleRequest(request, {
-      AI: env.AI as unknown as AiBinding,
-      DB: env.DB,
-      API_SHARED_SECRET: env.API_SHARED_SECRET,
-      PUBLIC_API_SECRET: env.PUBLIC_API_SECRET,
-      PUBLIC_INFERENCE_ENABLED:
-        env.PUBLIC_INFERENCE_ENABLED,
-    });
+
+    return handleGovernedRequest(
+      request,
+      {
+        AI:
+          env.AI as unknown as AiBinding,
+
+        DB:
+          env.DB,
+
+        API_SHARED_SECRET:
+          env.API_SHARED_SECRET,
+
+        PUBLIC_API_SECRET:
+          env.PUBLIC_API_SECRET,
+
+        PUBLIC_INFERENCE_ENABLED:
+          env.PUBLIC_INFERENCE_ENABLED,
+
+        INFERENCE_ENABLED:
+          env.INFERENCE_ENABLED,
+
+        APPROVED_MODELS:
+          env.APPROVED_MODELS,
+
+        REVIEW_EXPIRES_UTC:
+          env.REVIEW_EXPIRES_UTC,
+      }
+    );
   },
 };
 

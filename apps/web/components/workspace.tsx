@@ -11,8 +11,40 @@ import {
 import Link from "next/link";
 
 import MessageMarkdown from "./message-markdown";
-import Intelligence from "./intelligence";
-import Productivity from "./productivity";
+import dynamic from "next/dynamic";
+
+const Intelligence = dynamic(
+  () => import("./intelligence"),
+  {
+    loading: () => (
+      <p className="aq-muted">
+        Loading intelligence workspace…
+      </p>
+    ),
+  }
+);
+
+const Productivity = dynamic(
+  () => import("./productivity"),
+  {
+    loading: () => (
+      <p className="aq-muted">
+        Loading productivity workspace…
+      </p>
+    ),
+  }
+);
+
+const ReleaseTools = dynamic(
+  () => import("./release-tools"),
+  {
+    loading: () => (
+      <p className="aq-muted">
+        Loading developer workspace…
+      </p>
+    ),
+  }
+);
 
 import {
   loadChats,
@@ -50,7 +82,9 @@ type View =
   | "writing"
   | "study"
   | "analytics"
-  | "workflow";
+  | "workflow"
+  | "evaluation"
+  | "governance";
 
 type Model = {
   key: string;
@@ -89,6 +123,24 @@ const pages: Record<
     icon: string;
   }
 > = {
+
+  evaluation: {
+    label: "Evaluation Lab",
+
+    subtitle:
+      "Benchmark AI models, retrieval and agent execution.",
+
+    icon: "flask",
+  },
+
+  governance: {
+    label: "Cost Governance",
+
+    subtitle:
+      "Monitor compute budgets, provider approvals and safety limits.",
+
+    icon: "shield",
+  },
 
   vision: {
     label: "Vision",
@@ -230,6 +282,13 @@ const pages: Record<
 };
 
 const icons: Record<string, ReactNode> = {
+
+  shield: (
+    <>
+      <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+      <path d="m9 12 2 2 4-4" />
+    </>
+  ),
 
   pen: (
     <path d="m14 5 5 5M4 20l4.5-1 12-12a2.2 2.2 0 0 0-3-3l-12 12L4 20Z" />
@@ -398,63 +457,6 @@ function getView(): View {
     : "overview";
 }
 
-const upcoming = [
-  {
-    label: "Knowledge",
-    icon: "book",
-    release: "0.6",
-  },
-  {
-    label: "AI Agents",
-    icon: "robot",
-    release: "0.6",
-  },
-  {
-    label: "Case Intelligence",
-    icon: "brief",
-    release: "0.6",
-  },
-  {
-    label: "Research",
-    icon: "search",
-    release: "0.7",
-  },
-  {
-    label: "Workflows",
-    icon: "workflow",
-    release: "0.7",
-  },
-  {
-    label: "Documents",
-    icon: "doc",
-    release: "0.7",
-  },
-  {
-    label: "Vision",
-    icon: "eye",
-    release: "0.7",
-  },
-  {
-    label: "Audio",
-    icon: "audio",
-    release: "0.7",
-  },
-  {
-    label: "Code",
-    icon: "code",
-    release: "0.7",
-  },
-  {
-    label: "Analytics",
-    icon: "chart",
-    release: "0.7",
-  },
-  {
-    label: "Evaluation Lab",
-    icon: "flask",
-    release: "1.0",
-  },
-];
 
 async function fetchJson(
   path: string,
@@ -1112,27 +1114,6 @@ export default function Workspace() {
     </button>
   );
 
-  const future = (
-    items: typeof upcoming
-  ) => (
-    <>
-      {items.map((item) => (
-        <div
-          className="aq-nav aq-future"
-          key={item.label}
-        >
-          <Icon name={item.icon} />
-
-          <span>{item.label}</span>
-
-          <small>
-            v{item.release}
-          </small>
-        </div>
-      ))}
-    </>
-  );
-
   const access = (
     <div className="aq-notice">
       <Icon name="lock" />
@@ -1320,15 +1301,7 @@ export default function Workspace() {
           {nav("chat")}
           {nav("image")}
 
-          <Link
-            className="aq-nav"
-            href="/advanced"
-          >
-            <Icon name="flask" />
-            AI Playground
-
-            <small>Dev</small>
-          </Link>
+          {nav("evaluation")}
 
           <div className="aq-section">
             INTELLIGENCE
@@ -1359,9 +1332,8 @@ export default function Workspace() {
 
           {nav("catalog")}
 
-          {future(
-            upcoming.slice(10)
-          )}
+          {nav("evaluation")}
+          {nav("governance")}
 
           {nav("metrics")}
           {nav("settings")}
@@ -1449,6 +1421,8 @@ export default function Workspace() {
                     "study",
                     "analytics",
                     "catalog",
+                    "evaluation",
+                    "governance",
                     "metrics",
                   ] as View[]
                 ).map((item) => (
@@ -1473,25 +1447,6 @@ export default function Workspace() {
                   </button>
                 ))}
 
-                {upcoming
-                  .slice(10, 11)
-                  .map((item) => (
-                    <div
-                      className="aq-card aq-planned"
-                      key={item.label}
-                    >
-                      <Icon name={item.icon} />
-
-                      <h2>
-                        {item.label}
-                      </h2>
-
-                      <p>
-                        Planned for v
-                        {item.release}
-                      </p>
-                    </div>
-                  ))}
               </div>
 
               <section className="aq-card">
@@ -1983,6 +1938,21 @@ export default function Workspace() {
             view === "workflow"
           ) && (
             <Productivity
+              key={view}
+              mode={view}
+              verified={verified}
+              disabled={busy}
+            />
+          )}
+
+
+          {/* FLAGSHIP RELEASE TOOLS */}
+
+          {(
+            view === "evaluation" ||
+            view === "governance"
+          ) && (
+            <ReleaseTools
               key={view}
               mode={view}
               verified={verified}
@@ -2538,8 +2508,11 @@ export default function Workspace() {
           )}
 
           <footer className="aq-footer">
-            Arqivo AI v0.7.0 · Built on
-            Cloudflare Workers AI and Next.js
+                Arqivo AI v1.0.0 · Built with Llama
+                {" · "}
+                <Link href="/responsible-ai">
+                    Responsible AI &amp; Privacy
+                </Link>
           </footer>
         </main>
       </div>

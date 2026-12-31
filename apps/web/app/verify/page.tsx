@@ -68,6 +68,9 @@ export default function VerifyPage() {
   const [expiresAt, setExpiresAt] =
     useState<number | null>(null);
 
+  const [acceptedUse, setAcceptedUse] =
+    useState(false);
+
   // Check whether a signed session already exists.
   useEffect(() => {
     if (!LIVE_ENABLED) return;
@@ -192,8 +195,9 @@ export default function VerifyPage() {
 
   async function verifyVisitor() {
     if (
-      !LIVE_ENABLED ||
+      !!LIVE_ENABLED ||
       !token ||
+      !acceptedUse ||
       busy
     ) {
       return;
@@ -215,6 +219,7 @@ export default function VerifyPage() {
 
           body: JSON.stringify({
             token,
+            acceptedUse,
           }),
 
           signal:
@@ -368,10 +373,10 @@ export default function VerifyPage() {
               </Link>
 
               <Link
-                href="/advanced"
+                href="/#evaluation"
                 className="block rounded-xl border border-zinc-700 px-5 py-3 text-center text-sm"
               >
-                Open Advanced AI
+                Open Evaluation Lab
               </Link>
 
             </div>
@@ -394,12 +399,42 @@ export default function VerifyPage() {
                 className="min-h-[65px]"
               />
 
+              <label className="flex items-start gap-3 text-sm text-zinc-300">
+                <input
+                    type="checkbox"
+                    checked={acceptedUse}
+                    disabled={busy}
+                    onChange={event =>
+                    setAcceptedUse(event.target.checked)
+                    }
+                    className="mt-1"
+                />
+
+                <span>
+                    I acknowledge the{" "}
+
+                    <Link
+                    href="/responsible-ai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline"
+                    >
+                    acceptable-use and privacy notice
+                    </Link>
+
+                    {" "}and agree to use Arqivo responsibly.
+                </span>
+              </label>
+
               <button
                 type="button"
                 onClick={() =>
                   void verifyVisitor()
                 }
-                disabled={!token || busy}
+                disabled={!token ||
+                    !acceptedUse ||
+                    busy
+                }
                 className="w-full rounded-xl bg-white px-5 py-3 text-sm font-medium text-black transition hover:bg-zinc-200 disabled:opacity-40"
               >
                 {busy

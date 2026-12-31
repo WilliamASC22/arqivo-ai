@@ -198,6 +198,20 @@ export async function POST(
     );
   }
 
+  if (
+    (
+      body as Record<string, unknown>
+    ).acceptedUse !== true
+  ) {
+    return json(
+      {
+        error:
+          "You must acknowledge the acceptable-use and privacy notice.",
+      },
+      400
+    );
+  }
+
   const token = (
     body as Record<string, unknown>
   ).token;

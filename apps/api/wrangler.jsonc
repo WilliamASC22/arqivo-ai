@@ -11,7 +11,10 @@
 		"enabled": true
 	},
 	"vars": {
-		"PUBLIC_INFERENCE_ENABLED": "true"
+		"PUBLIC_INFERENCE_ENABLED": "true",
+		"INFERENCE_ENABLED": "false",
+		"APPROVED_MODELS": "",
+		"REVIEW_EXPIRES_UTC": ""
 	},
 	"d1_databases": [
 		{

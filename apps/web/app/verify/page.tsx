@@ -195,10 +195,11 @@ export default function VerifyPage() {
 
   async function verifyVisitor() {
     if (
-      !!LIVE_ENABLED ||
+      !LIVE_ENABLED ||
       !token ||
       !acceptedUse ||
       busy
+      
     ) {
       return;
     }

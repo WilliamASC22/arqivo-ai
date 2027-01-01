@@ -24,7 +24,6 @@ https://arqivo-ai.vercel.app
 - Multi-stage agent orchestration
 - Validated deterministic tool execution
 - Structured Case Intelligence workflows
-- Image understanding and AI-assisted OCR
 - Browser-local PDF text extraction
 - Speech recognition and synthesis
 - Source-grounded encyclopedia research
@@ -82,15 +81,12 @@ flowchart LR
 | Research | Linked encyclopedia source retrieval |
 | Workflows | Configurable sequential operations |
 | Documents | PDF and text analysis |
-| Vision | Image understanding and OCR |
 | Audio | Transcription and speech synthesis |
 | Code | Programming assistance |
 | Writing | Drafting and editing |
 | Study | Educational assistance |
 | Analytics | Local CSV calculations and AI interpretation |
 | Model Catalog | Model metadata and capabilities |
-| Evaluation Lab | Model and pipeline evaluation |
-| Cost Governance | Provider policy and compute monitoring |
 | LLMOps | Execution metadata and performance telemetry |
 | Settings | Workspace and local storage controls |
 

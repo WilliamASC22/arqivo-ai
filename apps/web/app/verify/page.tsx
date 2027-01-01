@@ -199,7 +199,7 @@ export default function VerifyPage() {
       !token ||
       !acceptedUse ||
       busy
-      
+
     ) {
       return;
     }
@@ -373,12 +373,7 @@ export default function VerifyPage() {
                 Open Arqivo Workspace
               </Link>
 
-              <Link
-                href="/#evaluation"
-                className="block rounded-xl border border-zinc-700 px-5 py-3 text-center text-sm"
-              >
-                Open Evaluation Lab
-              </Link>
+              
 
             </div>
           ) : !SITE_KEY ? (

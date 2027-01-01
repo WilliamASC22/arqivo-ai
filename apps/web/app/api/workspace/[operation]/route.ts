@@ -192,8 +192,7 @@ export async function POST(
     operation !== "chat" &&
     operation !== "image" &&
     operation !== "intelligence" &&
-    operation !== "productivity" &&
-    operation !== "evaluation"
+    operation !== "productivity"
   ) {
     return json(
       { error: "Not found." },

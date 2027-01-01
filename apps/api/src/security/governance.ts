@@ -43,8 +43,6 @@ const TEXT_RATES:
   "@cf/qwen/qwen2.5-coder-32b-instruct":
     [60000, 90909],
 
-  "@cf/meta/llama-3.2-11b-vision-instruct":
-    [4410, 61493],
 };
 
 /*

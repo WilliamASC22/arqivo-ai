@@ -456,7 +456,7 @@ export async function extractDocument(
         sections.length === 0
       ) {
         throw new Error(
-          "No extractable PDF text. Use Vision OCR on an image or screenshot of a scanned page."
+          "No extractable PDF text. Please upload a PDF containing selectable text."
         );
       }
 

@@ -35,16 +35,6 @@ const Productivity = dynamic(
   }
 );
 
-const ReleaseTools = dynamic(
-  () => import("./release-tools"),
-  {
-    loading: () => (
-      <p className="aq-muted">
-        Loading developer workspace…
-      </p>
-    ),
-  }
-);
 
 import {
   loadChats,
@@ -74,7 +64,6 @@ type View =
   | "knowledge"
   | "agents"
   | "case"
-  | "vision"
   | "documents"
   | "audio"
   | "research"
@@ -82,9 +71,7 @@ type View =
   | "writing"
   | "study"
   | "analytics"
-  | "workflow"
-  | "evaluation"
-  | "governance";
+  | "workflow";
 
 type Model = {
   key: string;
@@ -123,33 +110,6 @@ const pages: Record<
     icon: string;
   }
 > = {
-
-  evaluation: {
-    label: "Evaluation Lab",
-
-    subtitle:
-      "Benchmark AI models, retrieval and agent execution.",
-
-    icon: "flask",
-  },
-
-  governance: {
-    label: "Cost Governance",
-
-    subtitle:
-      "Monitor compute budgets, provider approvals and safety limits.",
-
-    icon: "shield",
-  },
-
-  vision: {
-    label: "Vision",
-
-    subtitle:
-      "Understand images and extract visual information.",
-
-    icon: "eye",
-  },
 
   documents: {
     label: "Documents",
@@ -1301,7 +1261,7 @@ export default function Workspace() {
           {nav("chat")}
           {nav("image")}
 
-          {nav("evaluation")}
+          
 
           <div className="aq-section">
             INTELLIGENCE
@@ -1319,7 +1279,7 @@ export default function Workspace() {
           </div>
 
           {nav("documents")}
-          {nav("vision")}
+          
           {nav("audio")}
           {nav("code")}
           {nav("writing")}
@@ -1332,8 +1292,7 @@ export default function Workspace() {
 
           {nav("catalog")}
 
-          {nav("evaluation")}
-          {nav("governance")}
+          
 
           {nav("metrics")}
           {nav("settings")}
@@ -1414,15 +1373,12 @@ export default function Workspace() {
                     "research",
                     "workflow",
                     "documents",
-                    "vision",
                     "audio",
                     "code",
                     "writing",
                     "study",
                     "analytics",
                     "catalog",
-                    "evaluation",
-                    "governance",
                     "metrics",
                   ] as View[]
                 ).map((item) => (
@@ -1927,7 +1883,6 @@ export default function Workspace() {
           {/* MULTIMODAL AND PRODUCTIVITY */}
 
           {(
-            view === "vision" ||
             view === "documents" ||
             view === "audio" ||
             view === "research" ||
@@ -1946,19 +1901,7 @@ export default function Workspace() {
           )}
 
 
-          {/* FLAGSHIP RELEASE TOOLS */}
-
-          {(
-            view === "evaluation" ||
-            view === "governance"
-          ) && (
-            <ReleaseTools
-              key={view}
-              mode={view}
-              verified={verified}
-              disabled={busy}
-            />
-          )}
+          
 
           {/* MODEL CATALOG */}
 
@@ -2102,25 +2045,7 @@ export default function Workspace() {
 
               <div className="aq-card-grid">
                 {[
-                  {
-                    name:
-                      "Llama 3.2 Vision 11B",
-
-                    id:
-                      "@cf/meta/llama-3.2-11b-vision-instruct",
-
-                    developer:
-                      "Meta",
-
-                    description:
-                      "Image understanding, visual questions and AI-assisted OCR.",
-
-                    icon:
-                      "eye",
-
-                    target:
-                      "vision" as View,
-                  },
+                  
                   {
                     name:
                       "Whisper Large V3 Turbo",

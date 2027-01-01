@@ -1143,9 +1143,9 @@ export default function Productivity({
 
             <small>
               PDF extraction reads up to
-              five pages and 12000 UTF-8 bytes.
-              Scanned PDFs require a screenshot
-              and the Vision OCR workspace.
+                five pages and 12000 UTF-8 bytes.
+                Scanned or image-only PDFs
+                are not currently supported.
             </small>
           </>
         )}

@@ -471,10 +471,18 @@ describe("Upgrade 1 workspace", () => {
         await response.json()
       ).toMatchObject({
         image:
-          "data:image/jpeg;base64,/9j/AAAA",
+            "data:image/jpeg;base64,/9j/AAAA",
 
-        seed: 1,
+        seed: null,
       });
+
+      expect(run).toHaveBeenCalledWith(
+        "@cf/black-forest-labs/flux-1-schnell",
+        {
+            prompt: "cat",
+            steps: 4,
+        }
+      );
 
       run.mockResolvedValue({
         image:

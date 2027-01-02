@@ -271,7 +271,6 @@ async function generateImage(
   if (input.model.key === "schnell") {
     payload = {
       prompt: input.prompt,
-      seed: input.seed,
       steps: input.steps,
     };
   } else {
@@ -332,7 +331,10 @@ async function generateImage(
   return {
     image: `data:${mime};base64,${image}`,
     model: input.model.name,
-    seed: input.seed,
+    seed: 
+        input.model.key === "schnell"
+      ? null
+      : input.seed,
   };
 }
 

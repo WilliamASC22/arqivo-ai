@@ -1725,24 +1725,24 @@ export default function Workspace() {
                     </label>
                   )}
 
-                  <label>
-                    Seed (optional)
+                  {imageModel !== "schnell" && (
+                    <label>
+                        Seed (optional)
 
-                    <input
-                      type="number"
-                      min={0}
-                      max={2147483647}
-                      step={1}
-                      value={seed}
-                      onChange={(event) =>
-                        setSeed(
-                          event.target.value
-                        )
-                      }
-                      placeholder="Random"
-                      disabled={busy}
-                    />
-                  </label>
+                        <input
+                        type="number"
+                        min={0}
+                        max={2147483647}
+                        step={1}
+                        value={seed}
+                        onChange={(event) =>
+                            setSeed(event.target.value)
+                        }
+                        placeholder="Random"
+                        disabled={busy}
+                        />
+                    </label>
+                  )}
 
                   <p className="aq-muted">
                     One image per request.
@@ -1826,7 +1826,9 @@ export default function Workspace() {
                           </p>
 
                           <small>
-                            Seed {image.seed}
+                            {image.seed == null
+                                ? "Automatic generation"
+                                : `Seed ${image.seed}`}
                           </small>
 
                           <div className="aq-actions">

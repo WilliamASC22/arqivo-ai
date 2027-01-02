@@ -18,7 +18,7 @@ export interface SavedImage {
   prompt: string;
   image: string;
   model: string;
-  seed: number;
+  seed: number | null;
   created: number;
 }
 

@@ -14,7 +14,7 @@
 		"PUBLIC_INFERENCE_ENABLED": "true",
 		"INFERENCE_ENABLED": "true",
 		"APPROVED_MODELS": "@cf/google/gemma-4-26b-a4b-it,@cf/meta/llama-3.3-70b-instruct-fp8-fast,@cf/qwen/qwen2.5-coder-32b-instruct,@cf/black-forest-labs/flux-1-schnell,@cf/black-forest-labs/flux-2-klein-4b,@cf/black-forest-labs/flux-2-klein-9b,@cf/baai/bge-small-en-v1.5,@cf/openai/whisper-large-v3-turbo,@cf/deepgram/aura-2-en",
-		"REVIEW_EXPIRES_UTC": "2027-01-30"
+		"REVIEW_EXPIRES_UTC": ""
 	},
 	"d1_databases": [
 		{

@@ -1298,7 +1298,7 @@ export default function Workspace() {
           {nav("settings")}
 
           <div className="aq-sidefoot">
-            Arqivo AI · v0.5.0
+            Arqivo AI · v1.0.0
             <br />
             Free-tier workspace
           </div>
